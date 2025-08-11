@@ -177,4 +177,48 @@ const movies = [
   },
 ];
 
-export default movies;
+function MovieList() {
+  return (
+    <div className="min-h-screen bg-gray-100 py-8">
+      <div className="max-w-4xl mx-auto px-6">
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">Movie List Section</h2>
+        <div className="space-y-4">
+          {movies.map((movie) => {
+            return (
+              <div key={movie.title} className="bg-gray-50 rounded-lg shadow-sm p-4 flex items-start space-x-4">
+                <img
+                  src={movie.image}
+                  alt={movie.title}
+                  className="w-20 h-20 object-cover rounded-md flex-shrink-0"
+                />
+                <div className="flex-1 space-y-1">
+                  <div className="text-sm text-gray-700">
+                    <div className="font-medium">Title: {movie.title}</div>
+                    <div>Year: {movie.year}</div>
+                    <div>Runtime: {movie.runtime}</div>
+                    <div className="flex items-center space-x-1">
+                      <span>Genres:</span>
+                      {movie.genres.map((genre, index) => (
+                        <span
+                          key={index}
+                          className="px-2 py-0.5 text-xs rounded-lg"
+                          style={{ backgroundColor: '#EAAC99' }} ///**** จำ */
+                        >
+                          {genre}
+                        </span>
+                      ))}
+                    </div>
+                    <div>IMDB Ratings: {movie.imdbRating}</div>
+                    <div>IMDB Votes: {movie.imdbVotes}</div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default MovieList;
